@@ -1,0 +1,29 @@
+{%  extends "ticketsales/layout.html" %}
+
+{% block titlepage %}
+    لیست مکان های برگراری کنسرت 
+{% endblock  %}
+
+{% block mainContent %}
+    <div class="row locationHeader">
+        <div class="col-md-3">
+            <h3>نام سالن</h3>
+        </div>
+        <div class="col-md-3">
+            <h3> ادرس</h3>
+        </div>       
+    </div>
+
+    {% if locationList %}
+        {% for location in locationList %}
+
+            <div class="row location"></div>
+            <div class="col-md-3">
+                {{ location.Name }}
+            </div>
+            <div class="col-md-9">
+                {{location.Adress}}
+            </div>
+
+        {% endfor %}
+    {% endif %}

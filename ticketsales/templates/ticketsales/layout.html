@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html dir="rtl">
+    <head>
+        <title>سامانه فروش بلیط کنسرت</title>
+
+        <link rel="stylesheet" type="text/css" href="{% static 'ticketsales/css/bootstrap.css' %} ">
+        <link rel="stylesheet" type="text/css" href="{% static 'ticketsales/css/fontawesome.css' %} ">
+        <link rel="stylesheet" type="text/css" href="{% static 'ticketsales/css/fontawesome.min.css' %} ">
+        <link rel="stylesheet" type="text/css" href="{% static 'ticketsales/css/style.css'%}">
+    </head>
+    <body>
+
+        <div class="container">
+            <div class="row box">
+
+                <h1> {% block titlepage %}  {% endblock  %} </h1>
+                <ul class="btnul">
+                    <li> <a class="btn btn-success">پروفایل</a></li>
+                    <li> <a class="btn btn-primary">صفحه اصلی</a></li>
+                    <li> <a class="btn btn-danger" href="/ticketsales/location/list">اطلاعات محل</a></li>
+                </ul>
+            </div>
+
+            <div class="row">
+
+                {% block mainContent %}{% endblock  %}
+
+            </div>
+        </div>
+        
+       
+    </body>
+    <script src="{%static 'ticketsales/js/jquery-3.6.0.min.js' %}"></script>
+    <script src="{%static 'ticketsales/js/bootstrap.bundle.js' %}"></script>
+    <script src="{%static 'ticketsales/js/fontawesome.js' %}"></script>
+    <script src="{%static 'ticketsales/js/main.js' %}"></script>
+</html>
+

@@ -1,0 +1,31 @@
+{%  extends "ticketsales/layout.html" %}
+
+{% block titlepage %}
+    جزئیات {{ concertdetail.Name}}
+{% endblock  %}
+
+{% block mainContent %}
+  
+    <div class="col-md-10">
+
+        <h3>نام کنسرت : {{concertdetail.Name }}</h3>
+        <h3>خواننده کنسرت : {{concertdetail.SingerName }}</h3>
+        <h3>مدت زمان کنسرت : {{concertdetail.lenght }}</h3>
+
+    </div>
+    <div class="imageBox"></div>
+        <img src="{{ concertdetail.poster.url }}">
+
+    {% if locationList %}
+        {% for location in locationList %}
+
+            <div class="row location"></div>
+            <div class="col-md-3">
+                {{ location.Name }}
+            </div>
+            <div class="col-md-9">
+                {{location.Adress}}
+            </div>
+        {% endfor }
+    {% endif %}
+{% endblock mainContent %}

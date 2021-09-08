@@ -1,0 +1,20 @@
+{%  extends "ticketsales/layout.html" %}
+
+{% block titlepage %}
+    لیست کنسرت ها
+{% endblock  %}
+
+{% block mainContent %}
+    {% if concertList %}
+        {% for concert in concertList%}
+            <div class="col-md-2">
+                <a href="/ticketsales/concert/{{ concert.id }}">
+                    <div class="imageBox">
+                        <img src="{{concert.poster.url }}">
+                        {{concert}}
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endblock  %}
